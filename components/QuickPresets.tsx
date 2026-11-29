@@ -29,10 +29,10 @@ export default function QuickPresets() {
   return (
     <section className="space-y-3">
       <div>
-        <h2 className="text-sm font-semibold text-(--color-accent-soft)">{t.home.quickHeading}</h2>
-        <p className="mt-0.5 text-xs text-(--color-text-muted)">{t.home.quickSub}</p>
+        <h2 className="text-sm font-semibold">{t.home.quickHeading}</h2>
+        <p className="mt-0.5 text-xs text-(--muted)">{t.home.quickSub}</p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="sm:grid sm:grid-cols-2 sm:gap-x-6">
         {PRESETS.map((p) => {
           const hash = encodeInput({
             fromKey: p.fromKey,
@@ -41,26 +41,16 @@ export default function QuickPresets() {
           });
           const paceSec = p.fromTimeSec / (DISTANCES[p.fromKey] / 1000);
           return (
-            <Link
-              key={hash}
-              href={`/result/${hash}`}
-              className={`group flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-all hover:scale-[1.01] hover:border-(--color-accent)/60 ${
-                p.highlight
-                  ? "border-(--color-accent)/40 bg-(--color-accent)/8"
-                  : "border-white/10 bg-white/[0.03]"
-              }`}
-            >
+            <Link key={hash} href={`/result/${hash}`} className="site-row-link">
               <div className="text-sm">
-                <div className="font-mono font-bold">
+                <div className="site-num">
                   {t.distances[p.fromKey]} {formatTime(p.fromTimeSec)}
                 </div>
-                <div className="text-[11px] text-(--color-text-muted)">
+                <div className="text-[11px] font-normal text-(--muted)">
                   {paceSecondsPerKmToString(paceSec)}
                 </div>
               </div>
-              <div className="text-(--color-text-muted) transition-transform group-hover:translate-x-1">
-                → {t.distances[p.toKey]}
-              </div>
+              <div className="text-(--muted)">→ {t.distances[p.toKey]}</div>
             </Link>
           );
         })}

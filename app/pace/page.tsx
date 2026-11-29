@@ -17,7 +17,7 @@ export default async function PacePage() {
     <div className="space-y-6">
       <section className="space-y-2 text-center">
         <h1 className="text-3xl font-bold leading-tight md:text-4xl">{t.pace.title}</h1>
-        <p className="mx-auto max-w-xl text-sm text-(--color-text-muted)">{t.pace.tagline}</p>
+        <p className="mx-auto max-w-xl text-sm text-(--muted)">{t.pace.tagline}</p>
       </section>
       <PaceCalculator />
     </div>

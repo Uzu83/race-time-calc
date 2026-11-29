@@ -9,12 +9,6 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   ko: "한국어",
 };
 
-export const LOCALE_FLAGS: Record<Locale, string> = {
-  ja: "🇯🇵",
-  en: "🇺🇸",
-  ko: "🇰🇷",
-};
-
 export const LOCALE_HTML_LANG: Record<Locale, string> = {
   ja: "ja",
   en: "en",

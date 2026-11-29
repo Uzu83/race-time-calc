@@ -21,7 +21,7 @@ export default function GearAffiliateLink({ href, label, tier, placement }: Prop
       onClick={() => {
         track("affiliate_click", { partner: "amazon", surface: "shoes", tier, placement });
       }}
-      className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-(--color-accent) px-4 py-3 text-sm font-semibold text-black shadow-lg shadow-(--color-accent)/20 transition hover:opacity-90"
+      className="site-btn-secondary mt-3"
     >
       <span>{label}</span>
       <span aria-hidden className="text-base leading-none">

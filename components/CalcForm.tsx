@@ -81,14 +81,9 @@ export default function CalcForm() {
   const readout = readoutSec === null ? null : secondsToHMS(readoutSec);
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="space-y-6 rounded-2xl border border-(--color-accent)/30 bg-gradient-to-br from-(--color-accent)/8 to-(--color-rune)/5 p-5 md:p-7"
-    >
+    <form onSubmit={onSubmit} className="space-y-6 border-y border-(--rule) py-6">
       <fieldset className="space-y-2">
-        <legend className="block text-sm font-semibold text-(--color-accent-soft)">
-          {t.form.currentDistance}
-        </legend>
+        <legend className="block text-sm font-semibold">{t.form.currentDistance}</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {FROM_KEYS.map((k) => (
             <button
@@ -96,11 +91,7 @@ export default function CalcForm() {
               type="button"
               onClick={() => setFromKey(k)}
               aria-pressed={fromKey === k}
-              className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
-                fromKey === k
-                  ? "border-(--color-accent) bg-(--color-accent)/15 text-(--color-accent)"
-                  : "border-white/10 bg-white/5 text-(--color-text-muted) hover:border-white/30"
-              }`}
+              className="site-choice"
             >
               {t.distances[k]}
             </button>
@@ -109,7 +100,7 @@ export default function CalcForm() {
       </fieldset>
 
       <div className="space-y-2">
-        <label className="block text-sm font-semibold text-(--color-accent-soft)" htmlFor="time">
+        <label className="block text-sm font-semibold" htmlFor="time">
           {t.form.currentTime}
         </label>
         <input
@@ -125,10 +116,10 @@ export default function CalcForm() {
           }}
           onChange={(e) => applyTimeInput(e.target.value)}
           placeholder={t.form.timePlaceholder}
-          className="w-full rounded-lg border border-white/15 bg-(--color-bg-soft) px-4 py-3 font-mono text-2xl tracking-wider text-(--color-text) outline-none focus:border-(--color-accent)"
+          className="site-input text-2xl"
         />
         {readout && (
-          <div className="flex items-center justify-between text-xs text-(--color-text-muted)">
+          <div className="flex items-center justify-between text-xs text-(--muted)">
             <span>
               {readout.h}h {readout.m}m {readout.s.toString().padStart(2, "0")}s
             </span>
@@ -139,17 +130,11 @@ export default function CalcForm() {
             )}
           </div>
         )}
-        {error && (
-          <p className="rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-            {error}
-          </p>
-        )}
+        {error && <p className="site-error">{error}</p>}
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="block text-sm font-semibold text-(--color-accent-soft)">
-          {t.form.targetDistance}
-        </legend>
+        <legend className="block text-sm font-semibold">{t.form.targetDistance}</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {TO_KEYS.map((k) => (
             <button
@@ -158,11 +143,7 @@ export default function CalcForm() {
               onClick={() => setToKey(k)}
               disabled={k === fromKey}
               aria-pressed={toKey === k}
-              className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
-                toKey === k
-                  ? "border-(--color-rune) bg-(--color-rune)/15 text-(--color-rune)"
-                  : "border-white/10 bg-white/5 text-(--color-text-muted) hover:border-white/30"
-              }`}
+              className="site-choice"
             >
               {t.distances[k]}
             </button>
@@ -171,19 +152,16 @@ export default function CalcForm() {
       </fieldset>
 
       {livePreview && !error && (
-        <div className="flex items-baseline justify-between rounded-lg border border-white/10 bg-black/20 px-4 py-3">
-          <span className="text-xs text-(--color-text-muted)">→ {t.distances[toKey]}</span>
-          <span className="font-mono text-2xl font-bold text-(--color-accent)">
+        <div className="flex items-baseline justify-between border-t border-(--rule) pt-3">
+          <span className="text-xs text-(--muted)">→ {t.distances[toKey]}</span>
+          <span className="site-num text-2xl">
             {formatTime(livePreview, { forceHours: livePreview >= 3600 })}
           </span>
         </div>
       )}
 
-      <button
-        type="submit"
-        className="pulse-ring w-full rounded-xl bg-(--color-accent) px-6 py-4 text-base font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99]"
-      >
-        🏃 {t.form.submit}
+      <button type="submit" className="site-btn">
+        {t.form.submit}
       </button>
     </form>
   );

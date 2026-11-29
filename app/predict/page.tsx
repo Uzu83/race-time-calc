@@ -21,11 +21,9 @@ export default async function PredictIndex() {
     <article className="space-y-6">
       <header className="space-y-2 text-center">
         <h1 className="text-3xl font-bold leading-tight md:text-4xl">{t.predict.indexTitle}</h1>
-        <p className="mx-auto max-w-xl text-sm text-(--color-text-muted)">
-          {t.predict.indexTagline}
-        </p>
+        <p className="mx-auto max-w-xl text-sm text-(--muted)">{t.predict.indexTagline}</p>
       </header>
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="sm:grid sm:grid-cols-2 sm:gap-x-6">
         {presets.map((p) => {
           const slug = landingSlug(p);
           const paceSec = p.fromTimeSec / (DISTANCES[p.fromKey] / 1000);
@@ -38,15 +36,12 @@ export default async function PredictIndex() {
             '"/km';
           return (
             <li key={slug}>
-              <Link
-                href={`/predict/${slug}`}
-                className="flex items-baseline justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 text-sm hover:border-(--color-accent)/40 hover:bg-(--color-accent)/5"
-              >
+              <Link href={`/predict/${slug}`} className="site-row-link text-sm">
                 <span className="font-mono">
                   {t.distances[p.fromKey]} {formatTime(p.fromTimeSec)}
                 </span>
-                <span className="text-(--color-text-muted)">→ {t.distances[p.toKey]}</span>
-                <span className="ml-auto text-xs text-(--color-text-muted)/70">{pace}</span>
+                <span className="text-(--muted)">→ {t.distances[p.toKey]}</span>
+                <span className="ml-auto text-xs text-(--muted)">{pace}</span>
               </Link>
             </li>
           );

@@ -15,16 +15,16 @@ export default async function Home() {
   return (
     <div className="space-y-10">
       <JsonLd data={webApplicationLd(t.meta, locale)} />
-      <section className="fade-up space-y-4 text-center">
-        <h1 className="text-3xl font-bold leading-tight md:text-4xl">
+      <section className="space-y-4 text-center">
+        <h1 className="text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">
           {t.home.titleA}
           <br />
-          <span className="bg-gradient-to-r from-(--color-accent) to-(--color-victory) bg-clip-text text-transparent">
+          <span className="whitespace-nowrap">
             {t.home.titleHighlight}
+            {t.home.titleB}
           </span>
-          {t.home.titleB}
         </h1>
-        <p className="mx-auto max-w-xl text-sm leading-relaxed text-(--color-text-muted) md:text-base">
+        <p className="mx-auto max-w-xl text-sm leading-relaxed text-(--muted) md:text-base">
           {t.home.tagline}
         </p>
       </section>
@@ -33,15 +33,13 @@ export default async function Home() {
 
       <QuickPresets />
 
-      <section className="rounded-xl border border-white/10 bg-white/5 p-5">
-        <h2 className="mb-2 text-sm font-semibold text-(--color-accent-soft)">
-          {t.home.featuresHeading}
-        </h2>
-        <ul className="space-y-1.5 text-xs leading-relaxed text-(--color-text-muted)">
-          <li>◯ {t.home.feat1}</li>
-          <li>◯ {t.home.feat2}</li>
-          <li>◯ {t.home.feat3}</li>
-          <li>◯ {t.home.feat4}</li>
+      <section className="site-section">
+        <h2 className="mb-2 text-sm font-semibold">{t.home.featuresHeading}</h2>
+        <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-(--muted)">
+          <li>{t.home.feat1}</li>
+          <li>{t.home.feat2}</li>
+          <li>{t.home.feat3}</li>
+          <li>{t.home.feat4}</li>
         </ul>
       </section>
 

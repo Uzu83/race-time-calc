@@ -49,16 +49,14 @@ export async function GET(request: Request): Promise<Response> {
         flexDirection: "column",
         width: "100%",
         height: "100%",
-        background: "linear-gradient(135deg, #07101e 0%, #142544 60%, #1c1240 100%)",
-        color: "#f4f4f7",
+        background: "#ffffff",
+        color: "#1a1a1a",
         padding: "60px 70px",
         fontFamily: "sans-serif",
         position: "relative",
       }}
     >
-      <div style={{ display: "flex", fontSize: 26, color: "#a3afc6", letterSpacing: 2 }}>
-        🏃 {t.meta.siteName}
-      </div>
+      <div style={{ display: "flex", fontSize: 26, color: "#595959" }}>{t.meta.siteName}</div>
 
       <div
         style={{
@@ -69,10 +67,10 @@ export async function GET(request: Request): Promise<Response> {
           marginTop: 8,
         }}
       >
-        <div style={{ display: "flex", fontSize: 32, color: "#ffd6c4" }}>
+        <div style={{ display: "flex", fontSize: 32, color: "#595959" }}>
           {fromShort} {formatTime(decoded.fromTimeSec, { forceHours: true })}
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#a3afc6", marginTop: 6 }}>
+        <div style={{ display: "flex", fontSize: 30, color: "#595959", marginTop: 6 }}>
           → {toShort}
         </div>
         <div
@@ -80,10 +78,11 @@ export async function GET(request: Request): Promise<Response> {
             display: "flex",
             fontSize: 144,
             fontWeight: 800,
-            color: "#ff7a45",
+            color: "#1a1a1a",
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             lineHeight: 1,
             marginTop: 18,
-            letterSpacing: -2,
+            letterSpacing: 0,
           }}
         >
           {formatTime(consensus, { forceHours: true })}
@@ -92,7 +91,7 @@ export async function GET(request: Request): Promise<Response> {
           style={{
             display: "flex",
             fontSize: 28,
-            color: "#a3afc6",
+            color: "#595959",
             marginTop: 14,
             gap: 8,
           }}
@@ -105,11 +104,11 @@ export async function GET(request: Request): Promise<Response> {
             style={{
               display: "flex",
               fontSize: 32,
-              color: "#ffd166",
+              color: "#1a1a1a",
               marginTop: 24,
             }}
           >
-            {sub.achieved ? "🏆" : "🎯"} {subLabel} {subText}
+            {subLabel} {subText}
           </div>
         )}
       </div>
@@ -120,7 +119,7 @@ export async function GET(request: Request): Promise<Response> {
           justifyContent: "space-between",
           alignItems: "center",
           fontSize: 22,
-          color: "#a3afc6",
+          color: "#595959",
           marginTop: 16,
         }}
       >

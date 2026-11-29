@@ -26,26 +26,19 @@ export default function PopularLandings({ locale, limit, filter, title }: Props)
   if (sliced.length === 0) return null;
   return (
     <section className="space-y-3">
-      <h2 className="text-sm font-semibold text-(--color-accent-soft)">
-        {title ?? t.home.popularHeading}
-      </h2>
-      <ul className="grid gap-1.5 sm:grid-cols-2">
+      <h2 className="text-sm font-semibold">{title ?? t.home.popularHeading}</h2>
+      <ul className="sm:grid sm:grid-cols-2 sm:gap-x-6">
         {sliced.map((p) => {
           const slug = landingSlug(p);
           const fromPace = p.fromTimeSec / (DISTANCES[p.fromKey] / 1000);
           return (
             <li key={slug}>
-              <Link
-                href={`/predict/${slug}`}
-                className="flex items-baseline justify-between gap-2 rounded-md border border-white/10 bg-white/[0.02] px-3 py-2 text-xs hover:border-(--color-accent)/40 hover:bg-(--color-accent)/5"
-              >
+              <Link href={`/predict/${slug}`} className="site-row-link text-xs">
                 <span className="font-mono">
                   {t.distances[p.fromKey]} {formatTime(p.fromTimeSec)}
                 </span>
-                <span className="text-(--color-text-muted)">→ {t.distances[p.toKey]}</span>
-                <span className="ml-auto text-[10px] text-(--color-text-muted)/70">
-                  {fmtPace(fromPace)}
-                </span>
+                <span className="text-(--muted)">→ {t.distances[p.toKey]}</span>
+                <span className="ml-auto text-[10px] text-(--muted)">{fmtPace(fromPace)}</span>
               </Link>
             </li>
           );

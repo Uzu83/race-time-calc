@@ -69,11 +69,7 @@ export default function PaceChart({ totalKm, avgPaceSec }: Props) {
 
   return (
     <div className="space-y-2">
-      <div
-        className="inline-flex rounded-md border border-white/10 bg-black/20 p-0.5 text-xs"
-        role="tablist"
-        aria-label="pace strategy"
-      >
+      <div className="flex flex-wrap gap-1 text-xs" role="tablist" aria-label="pace strategy">
         {(["even", "negative"] as const).map((s) => (
           <button
             key={s}
@@ -81,11 +77,7 @@ export default function PaceChart({ totalKm, avgPaceSec }: Props) {
             role="tab"
             aria-selected={strategy === s}
             onClick={() => setStrategy(s)}
-            className={`rounded px-2.5 py-1 transition-colors ${
-              strategy === s
-                ? "bg-(--color-accent) text-black"
-                : "text-(--color-text-muted) hover:text-(--color-text)"
-            }`}
+            className="site-tab"
           >
             {s === "even" ? t.result.racePlanEven : t.result.racePlanNegative}
           </button>
@@ -93,7 +85,7 @@ export default function PaceChart({ totalKm, avgPaceSec }: Props) {
       </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full rounded-lg bg-black/30"
+        className="w-full"
         role="img"
         aria-label={t.result.paceLapTitle}
       >
@@ -102,30 +94,30 @@ export default function PaceChart({ totalKm, avgPaceSec }: Props) {
           x2={W - PAD_X}
           y1={H / 2}
           y2={H / 2}
-          stroke="rgba(255,255,255,0.07)"
+          stroke="var(--rule)"
           strokeDasharray="3 3"
         />
-        <path d={linePath} stroke="var(--color-accent)" strokeWidth={2} fill="none" />
+        <path d={linePath} stroke="var(--ink)" strokeWidth={2} fill="none" />
         {lapPlan.map((l) => (
           <circle
             key={l.km}
             cx={xFor(l.km)}
             cy={yFor(l.paceSec)}
             r={l.km % 5 === 0 ? 2.5 : 1.2}
-            fill={l.km % 5 === 0 ? "var(--color-accent)" : "rgba(255,122,69,0.6)"}
+            fill="var(--ink)"
           />
         ))}
-        <text x={PAD_X} y={12} fontSize="9" fill="rgba(255,255,255,0.5)">
+        <text x={PAD_X} y={12} fontSize="9" fill="var(--muted)">
           {fmt(minPace)}/km
         </text>
-        <text x={PAD_X} y={H - 4} fontSize="9" fill="rgba(255,255,255,0.5)">
+        <text x={PAD_X} y={H - 4} fontSize="9" fill="var(--muted)">
           {fmt(maxPace)}/km
         </text>
-        <text x={W - PAD_X - 24} y={H - 4} fontSize="9" fill="rgba(255,255,255,0.5)">
+        <text x={W - PAD_X - 24} y={H - 4} fontSize="9" fill="var(--muted)">
           {Math.round(totalKm)}km
         </text>
       </svg>
-      <p className="text-[10px] text-(--color-text-muted)">{t.result.paceLapNote}</p>
+      <p className="text-[10px] text-(--muted)">{t.result.paceLapNote}</p>
     </div>
   );
 }

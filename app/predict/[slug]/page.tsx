@@ -105,10 +105,7 @@ export default async function PredictLandingPage({ params }: PageProps) {
       />
       <ResultView input={decoded} locale={locale} pageUrl={path} />
       <div className="pt-2 text-center text-xs">
-        <Link
-          href={`/result/${encodeInput(decoded)}`}
-          className="text-(--color-rune) underline-offset-2 hover:underline"
-        >
+        <Link href={`/result/${encodeInput(decoded)}`} className="site-text-link">
           {t.predict.seeFullResult}
         </Link>
       </div>

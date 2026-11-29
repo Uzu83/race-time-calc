@@ -89,11 +89,7 @@ export default function PaceCalculator() {
   return (
     <div className="space-y-6">
       {/* Mode tabs */}
-      <div
-        className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-black/20 p-1"
-        role="tablist"
-        aria-label="mode"
-      >
+      <div className="flex flex-wrap gap-1" role="tablist" aria-label="mode">
         {(
           [
             ["distTime", t.pace.modeDistTime],
@@ -107,11 +103,7 @@ export default function PaceCalculator() {
             role="tab"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-              mode === m
-                ? "bg-(--color-accent) text-black"
-                : "text-(--color-text-muted) hover:bg-white/5 hover:text-(--color-text)"
-            }`}
+            className="site-tab flex-1"
           >
             {label}
           </button>
@@ -119,13 +111,11 @@ export default function PaceCalculator() {
       </div>
 
       {/* Inputs */}
-      <div className="space-y-5 rounded-2xl border border-white/10 bg-(--color-card) p-5">
+      <div className="space-y-5 border-y border-(--rule) py-5">
         {/* Distance — shown unless we're computing distance */}
         {mode !== "pacetime" && (
           <fieldset className="space-y-2">
-            <legend className="text-sm font-semibold text-(--color-accent-soft)">
-              {t.pace.distance}
-            </legend>
+            <legend className="text-sm font-semibold">{t.pace.distance}</legend>
             <div className="flex flex-wrap gap-1.5">
               {PRESET_KEYS.map((k) => (
                 <button
@@ -133,11 +123,7 @@ export default function PaceCalculator() {
                   type="button"
                   onClick={() => setDistKey(k)}
                   aria-pressed={distKey === k}
-                  className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                    distKey === k
-                      ? "border-(--color-accent) bg-(--color-accent)/15 text-(--color-accent)"
-                      : "border-white/10 bg-white/5 text-(--color-text-muted) hover:border-white/30"
-                  }`}
+                  className="site-choice"
                 >
                   {t.distances[k]}
                 </button>
@@ -146,11 +132,7 @@ export default function PaceCalculator() {
                 type="button"
                 onClick={() => setDistKey("custom")}
                 aria-pressed={distKey === "custom"}
-                className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                  distKey === "custom"
-                    ? "border-(--color-accent) bg-(--color-accent)/15 text-(--color-accent)"
-                    : "border-white/10 bg-white/5 text-(--color-text-muted) hover:border-white/30"
-                }`}
+                className="site-choice"
               >
                 {t.pace.custom}
               </button>
@@ -163,7 +145,7 @@ export default function PaceCalculator() {
                 value={customMeters}
                 onChange={(e) => setCustomMeters(e.target.value)}
                 placeholder={t.pace.customMeters}
-                className="w-full rounded-lg border border-white/15 bg-(--color-bg-soft) px-3 py-2 font-mono text-sm outline-none focus:border-(--color-accent)"
+                className="site-input text-sm"
               />
             )}
           </fieldset>
@@ -172,10 +154,7 @@ export default function PaceCalculator() {
         {/* Time — shown unless we're computing time */}
         {mode !== "paceDist" && (
           <div className="space-y-2">
-            <label
-              htmlFor="pace-time"
-              className="block text-sm font-semibold text-(--color-accent-soft)"
-            >
+            <label htmlFor="pace-time" className="block text-sm font-semibold">
               {t.pace.time}
             </label>
             <input
@@ -185,7 +164,7 @@ export default function PaceCalculator() {
               value={timeStr}
               onChange={(e) => setTimeStr(e.target.value)}
               placeholder="0:45:30"
-              className="w-full rounded-lg border border-white/15 bg-(--color-bg-soft) px-4 py-3 font-mono text-xl outline-none focus:border-(--color-accent)"
+              className="site-input text-xl"
             />
           </div>
         )}
@@ -193,10 +172,7 @@ export default function PaceCalculator() {
         {/* Pace — shown unless we're computing pace */}
         {mode !== "distTime" && (
           <div className="space-y-2">
-            <label
-              htmlFor="pace-pace"
-              className="block text-sm font-semibold text-(--color-accent-soft)"
-            >
+            <label htmlFor="pace-pace" className="block text-sm font-semibold">
               {t.pace.paceLabel} ({t.pace.perKm})
             </label>
             <input
@@ -206,7 +182,7 @@ export default function PaceCalculator() {
               value={paceStr}
               onChange={(e) => setPaceStr(e.target.value)}
               placeholder="4:30"
-              className="w-full rounded-lg border border-white/15 bg-(--color-bg-soft) px-4 py-3 font-mono text-xl outline-none focus:border-(--color-accent)"
+              className="site-input text-xl"
             />
           </div>
         )}
@@ -214,37 +190,37 @@ export default function PaceCalculator() {
 
       {/* Output */}
       {out ? (
-        <div className="space-y-3 rounded-2xl border border-(--color-accent)/30 bg-gradient-to-br from-(--color-accent)/10 to-(--color-rune)/5 p-5">
+        <div className="space-y-3 border-t border-(--rule) pt-5">
           {mode === "distTime" && (
             <div>
-              <div className="text-xs text-(--color-text-muted)">
+              <div className="text-xs text-(--muted)">
                 {t.pace.paceLabel} ({t.pace.perKm})
               </div>
-              <div className="font-mono text-4xl font-bold text-(--color-accent)">
+              <div className="site-num text-4xl">
                 {fmtPace(out.paceKm)}
-                <span className="ml-1 text-base text-(--color-text-muted)">{t.pace.perKm}</span>
+                <span className="ml-1 text-base text-(--muted)">{t.pace.perKm}</span>
               </div>
             </div>
           )}
           {mode === "paceDist" && (
             <div>
-              <div className="text-xs text-(--color-text-muted)">{t.pace.time}</div>
-              <div className="font-mono text-4xl font-bold text-(--color-accent)">
+              <div className="text-xs text-(--muted)">{t.pace.time}</div>
+              <div className="site-num text-4xl">
                 {formatTime(out.time, { forceHours: out.time >= 3600 })}
               </div>
             </div>
           )}
           {mode === "pacetime" && (
             <div>
-              <div className="text-xs text-(--color-text-muted)">{t.pace.distance}</div>
-              <div className="font-mono text-4xl font-bold text-(--color-accent)">
+              <div className="text-xs text-(--muted)">{t.pace.distance}</div>
+              <div className="site-num text-4xl">
                 {(out.dist / 1000).toFixed(2)}
-                <span className="ml-1 text-base text-(--color-text-muted)">km</span>
+                <span className="ml-1 text-base text-(--muted)">km</span>
               </div>
             </div>
           )}
 
-          <hr className="border-white/10" />
+          <hr className="border-(--rule)" />
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <UnitCell label={t.pace.perKm} value={`${fmtPace(out.paceKm)}`} />
@@ -254,7 +230,7 @@ export default function PaceCalculator() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-white/10 p-5 text-center text-xs text-(--color-text-muted)">
+        <div className="border-t border-dashed border-(--rule) py-5 text-center text-xs text-(--muted)">
           {t.form.inputPaceHint}
         </div>
       )}
@@ -264,9 +240,9 @@ export default function PaceCalculator() {
 
 function UnitCell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-black/20 p-3 text-center">
-      <div className="text-[10px] text-(--color-text-muted)">{label}</div>
-      <div className="font-mono text-base font-bold">{value}</div>
+    <div className="border-t border-(--rule) pt-2 text-center">
+      <div className="text-[10px] text-(--muted)">{label}</div>
+      <div className="site-num text-base">{value}</div>
     </div>
   );
 }
