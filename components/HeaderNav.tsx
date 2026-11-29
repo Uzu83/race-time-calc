@@ -16,18 +16,12 @@ export default function HeaderNav() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-(--color-bg)/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-4xl items-center gap-2 px-4 py-3 sm:gap-4">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-1.5 text-lg font-bold tracking-tight text-(--color-accent)"
-        >
-          <span aria-hidden className="text-xl">
-            🏃
-          </span>
-          <span className="hidden sm:inline">{t.meta.siteName}</span>
+    <header className="site-header">
+      <div className="site-header-inner mx-auto max-w-3xl px-4">
+        <Link href="/" className="site-brand shrink-0 text-base">
+          {t.meta.siteName}
         </Link>
-        <nav className="flex flex-1 items-center justify-center gap-1 text-sm">
+        <nav className="site-nav text-sm">
           {items.map((it) => {
             const active = it.match(pathname ?? "");
             return (
@@ -35,19 +29,17 @@ export default function HeaderNav() {
                 key={it.href}
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 transition-colors ${
-                  active
-                    ? "bg-(--color-accent)/15 text-(--color-accent)"
-                    : "text-(--color-text-muted) hover:bg-white/5 hover:text-(--color-text)"
-                }`}
+                className={`site-nav-link ${active ? "site-current" : ""}`}
               >
                 {it.label}
               </Link>
             );
           })}
         </nav>
-        <FeedbackEntry />
-        <LanguageSwitcher />
+        <div className="site-header-tools">
+          <FeedbackEntry />
+          <LanguageSwitcher />
+        </div>
       </div>
     </header>
   );

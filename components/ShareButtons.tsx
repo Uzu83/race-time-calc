@@ -37,12 +37,12 @@ export default function ShareButtons({ url, text }: Props) {
   }
 
   return (
-    <div className="flex flex-wrap gap-2 text-xs">
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
       <a
         href={xUrl}
         target="_blank"
         rel="noreferrer noopener"
-        className="rounded-full border border-white/15 bg-black/30 px-4 py-2 hover:border-(--color-rune)"
+        className="site-text-link inline-flex min-h-11 items-center"
       >
         {t.share.x}
       </a>
@@ -50,14 +50,14 @@ export default function ShareButtons({ url, text }: Props) {
         href={lineUrl}
         target="_blank"
         rel="noreferrer noopener"
-        className="rounded-full border border-white/15 bg-black/30 px-4 py-2 hover:border-emerald-400"
+        className="site-text-link inline-flex min-h-11 items-center"
       >
         {t.share.line}
       </a>
       <button
         type="button"
         onClick={copyLink}
-        className="rounded-full border border-white/15 bg-black/30 px-4 py-2 hover:border-(--color-accent)"
+        className="site-text-link inline-flex min-h-11 items-center"
       >
         {copied ? t.share.copied : t.share.copy}
       </button>

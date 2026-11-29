@@ -69,20 +69,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider locale={locale}>
           <HeaderNav />
           <main className="mx-auto max-w-3xl px-4 pb-24 pt-8">{children}</main>
-          <footer className="border-t border-white/10 py-6 text-xs text-(--color-text-muted)">
+          <footer className="border-t border-(--rule) py-6 text-xs text-(--muted)">
             <div className="mx-auto max-w-3xl space-y-2 px-4 text-center leading-relaxed">
               <p>{t.footer.disclaimer}</p>
-              <p className="text-[10px] opacity-60">{t.footer.citation}</p>
+              <p className="text-[10px]">{t.footer.citation}</p>
               <p>
                 <KofiLink
                   href={KOFI_URL}
                   label={t.footer.supportCta}
                   surface="footer"
-                  className="text-(--color-rune) underline-offset-2 hover:underline"
+                  className="site-text-link"
                 />
               </p>
               {isAmazonAffiliateEnabled() ? (
-                <p className="text-xs text-(--color-text-muted)">{t.footer.affiliateDisclosure}</p>
+                <p className="text-xs text-(--muted)">{t.footer.affiliateDisclosure}</p>
               ) : null}
             </div>
           </footer>

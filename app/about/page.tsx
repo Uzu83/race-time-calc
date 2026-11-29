@@ -17,17 +17,17 @@ export default async function AboutPage() {
   const { t } = await getServerDict();
   const faq = t.about.faq;
   return (
-    <article className="prose prose-invert max-w-none space-y-6 text-sm leading-relaxed">
+    <article className="max-w-none space-y-6 text-sm leading-relaxed">
       <JsonLd data={faqLd(faq.map((f) => ({ question: f.q, answer: f.a })))} />
       <h1 className="text-2xl font-bold">{t.about.title}</h1>
 
       <section>
-        <h2 className="text-lg font-bold text-(--color-accent-soft)">{t.about.whatHeading}</h2>
+        <h2 className="text-lg font-bold">{t.about.whatHeading}</h2>
         <p>{t.about.whatBody}</p>
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-(--color-accent-soft)">{t.about.modelsHeading}</h2>
+        <h2 className="text-lg font-bold">{t.about.modelsHeading}</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>{t.models.riegel}</strong>: {t.models.riegelDesc}
@@ -39,12 +39,12 @@ export default async function AboutPage() {
             <strong>{t.models.riegelElite}</strong>: {t.models.riegelEliteDesc}
           </li>
         </ul>
-        <p className="mt-3 text-xs text-(--color-text-muted)">{t.about.modelsFooter}</p>
+        <p className="mt-3 text-xs text-(--muted)">{t.about.modelsFooter}</p>
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-(--color-accent-soft)">{t.about.cautionHeading}</h2>
-        <ul className="list-disc space-y-1 pl-5 text-(--color-text-muted)">
+        <h2 className="text-lg font-bold">{t.about.cautionHeading}</h2>
+        <ul className="list-disc space-y-1 pl-5 text-(--muted)">
           <li>{t.about.caution1}</li>
           <li>{t.about.caution2}</li>
           <li>{t.about.caution3}</li>
@@ -52,19 +52,19 @@ export default async function AboutPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-(--color-accent-soft)">{t.about.faqHeading}</h2>
+        <h2 className="text-lg font-bold">{t.about.faqHeading}</h2>
         <dl className="space-y-4">
           {faq.map((f) => (
-            <div key={f.q} className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
+            <div key={f.q} className="border-t border-(--rule) pt-4">
               <dt className="font-semibold">Q. {f.q}</dt>
-              <dd className="mt-1.5 text-(--color-text-muted)">A. {f.a}</dd>
+              <dd className="mt-1.5 text-(--muted)">A. {f.a}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       <section className="text-xs">
-        <Link href="/" className="text-(--color-rune) hover:underline">
+        <Link href="/" className="site-text-link">
           ← Home
         </Link>
       </section>

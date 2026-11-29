@@ -114,7 +114,7 @@ export default function FeedbackEntry() {
         ref={openerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-md px-2 py-1.5 text-sm text-(--color-text-muted) transition-colors hover:bg-white/5 hover:text-(--color-text)"
+        className="site-nav-link text-sm"
       >
         {t.feedback.open}
       </button>
@@ -122,7 +122,7 @@ export default function FeedbackEntry() {
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="fixed inset-0 z-50 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl border border-white/15 bg-(--color-card) p-5 shadow-xl open:flex open:flex-col backdrop:bg-black/50"
+        className="site-dialog open:flex open:flex-col"
         onClose={resetAndClose}
         onCancel={() => {
           // Let the UA close the dialog; onClose → resetAndClose syncs React state.
@@ -131,31 +131,25 @@ export default function FeedbackEntry() {
         }}
       >
         <div className="mb-4 flex items-start justify-between gap-2">
-          <h2 id={titleId} className="text-base font-semibold text-(--color-text)">
+          <h2 id={titleId} className="text-base font-semibold">
             {t.feedback.title}
           </h2>
-          <button
-            type="button"
-            onClick={resetAndClose}
-            className="text-sm text-(--color-text-muted) hover:text-(--color-text)"
-          >
+          <button type="button" onClick={resetAndClose} className="site-nav-link text-sm">
             {t.feedback.close}
           </button>
         </div>
 
         {sent ? (
-          <p className="text-sm text-(--color-accent-soft)">{t.feedback.thanks}</p>
+          <p className="text-sm">{t.feedback.thanks}</p>
         ) : (
           <div className="space-y-4">
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold text-(--color-text-muted)">
-                {t.feedback.kindLabel}
-              </span>
+              <span className="text-xs font-semibold text-(--muted)">{t.feedback.kindLabel}</span>
               <select
                 value={kind}
                 disabled={busy}
                 onChange={(e) => setKind(e.target.value as RaceFeedbackKind)}
-                className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-(--color-text)"
+                className="site-field text-sm"
               >
                 {FEEDBACK_KINDS.map((k) => (
                   <option key={k} value={k}>
@@ -166,7 +160,7 @@ export default function FeedbackEntry() {
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold text-(--color-text-muted)">
+              <span className="text-xs font-semibold text-(--muted)">
                 {t.feedback.messageLabel}
               </span>
               <textarea
@@ -176,17 +170,17 @@ export default function FeedbackEntry() {
                 rows={5}
                 maxLength={2000}
                 placeholder={t.feedback.messagePlaceholder}
-                className="w-full resize-y rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-(--color-text) outline-none focus:border-(--color-accent)"
+                className="site-field text-sm"
               />
             </label>
 
-            {error ? <p className="text-xs text-rose-400">{error}</p> : null}
+            {error ? <p className="site-error">{error}</p> : null}
 
             <button
               type="button"
               disabled={busy || message.trim().length === 0}
               onClick={() => void onSubmit()}
-              className="w-full rounded-xl bg-(--color-accent) px-4 py-2.5 text-sm font-semibold text-black disabled:opacity-50"
+              className="site-btn text-sm"
             >
               {busy ? t.feedback.sending : t.feedback.submit}
             </button>
