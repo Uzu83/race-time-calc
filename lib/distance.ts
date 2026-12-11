@@ -1,3 +1,5 @@
+import { splitRoundedMinutesSeconds } from "./time";
+
 export const DISTANCES = {
   "3k": 3000,
   "5k": 5000,
@@ -52,9 +54,6 @@ export function paceSecondsPerKm(distanceMeters: number, totalSeconds: number): 
 
 export function paceSecondsPerKmToString(secPerKm: number): string {
   if (!Number.isFinite(secPerKm) || secPerKm <= 0) return "—";
-  const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm - m * 60);
-  // handle 60s rollover
-  if (s === 60) return `${m + 1}'00"/km`;
+  const { m, s } = splitRoundedMinutesSeconds(secPerKm);
   return `${m}'${s.toString().padStart(2, "0")}"/km`;
 }

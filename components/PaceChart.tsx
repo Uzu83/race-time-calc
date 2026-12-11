@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n/Provider";
+import { splitRoundedMinutesSeconds } from "@/lib/time";
 
 interface Props {
   /** total target distance in km */
@@ -62,8 +63,7 @@ export default function PaceChart({ totalKm, avgPaceSec }: Props) {
     .join(" ");
 
   const fmt = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = Math.round(sec - m * 60);
+    const { m, s } = splitRoundedMinutesSeconds(sec);
     return `${m}'${s.toString().padStart(2, "0")}"`;
   };
 

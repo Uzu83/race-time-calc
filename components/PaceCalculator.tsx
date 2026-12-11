@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { DISTANCES, type DistanceKey } from "@/lib/distance";
 import { useI18n } from "@/lib/i18n/Provider";
-import { formatTime, parseTimeString } from "@/lib/time";
+import { formatTime, parseTimeString, splitRoundedMinutesSeconds } from "@/lib/time";
 
 type Mode = "distTime" | "paceDist" | "pacetime";
 
@@ -24,10 +24,8 @@ function paceParse(input: string): number | null {
 
 function fmtPace(secPerUnit: number): string {
   if (!Number.isFinite(secPerUnit) || secPerUnit <= 0) return "—";
-  const m = Math.floor(secPerUnit / 60);
-  const s = secPerUnit - m * 60;
-  const ss = s.toFixed(0).padStart(2, "0");
-  return `${m}:${ss === "60" ? "00" : ss}`;
+  const { m, s } = splitRoundedMinutesSeconds(secPerUnit);
+  return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
 export default function PaceCalculator() {

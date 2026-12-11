@@ -12,6 +12,8 @@
  *   R (Repetition): ~105% effective (use 105% as Daniels' working number)
  */
 
+import { splitRoundedMinutesSeconds } from "./time";
+
 export type ZoneKey = "easy" | "marathon" | "threshold" | "interval" | "repetition";
 
 export const ZONE_ORDER: ZoneKey[] = ["easy", "marathon", "threshold", "interval", "repetition"];
@@ -68,8 +70,6 @@ export function formatPaceRange(fastSec: number, slowSec: number): string {
 }
 
 function fmt(secPerKm: number): string {
-  const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm - m * 60);
-  if (s === 60) return `${m + 1}'00"`;
+  const { m, s } = splitRoundedMinutesSeconds(secPerKm);
   return `${m}'${s.toString().padStart(2, "0")}"`;
 }
