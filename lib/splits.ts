@@ -4,6 +4,8 @@
  * - "negative": back half is ~1% faster than the front half (a classic marathon strategy).
  */
 
+import { splitRoundedMinutesSeconds } from "./time";
+
 export type SplitStrategy = "even" | "negative";
 
 export interface SplitRow {
@@ -78,8 +80,6 @@ function formatKm(km: number): string {
 }
 
 export function formatSegmentTime(sec: number): string {
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec - m * 60);
-  if (s === 60) return `${m + 1}:00`;
+  const { m, s } = splitRoundedMinutesSeconds(sec);
   return `${m}:${s.toString().padStart(2, "0")}`;
 }

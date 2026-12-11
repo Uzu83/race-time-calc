@@ -68,3 +68,13 @@ export function formatSignedDelta(seconds: number): string {
   if (m > 0) return `${sign}${m}分${s.toString().padStart(2, "0")}秒`;
   return `${sign}${s}秒`;
 }
+
+/**
+ * 秒を「分」と「秒」に分ける。先に全体を秒へ丸めてから分けるので、
+ * 秒の端数が 60 に丸まっても分へ繰り上がる（#18）。
+ * 時間は分けず、分は 60 以上になりうる（例: 3600 → 60分0秒）。
+ */
+export function splitRoundedMinutesSeconds(totalSec: number): { m: number; s: number } {
+  const t = Math.round(totalSec);
+  return { m: Math.floor(t / 60), s: t % 60 };
+}

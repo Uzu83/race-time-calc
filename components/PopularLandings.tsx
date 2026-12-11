@@ -3,7 +3,7 @@ import { DISTANCES } from "@/lib/distance";
 import { getDict } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { allPresets, type LandingPreset, landingSlug } from "@/lib/seo-landings";
-import { formatTime } from "@/lib/time";
+import { formatTime, splitRoundedMinutesSeconds } from "@/lib/time";
 
 interface Props {
   locale: Locale;
@@ -49,7 +49,6 @@ export default function PopularLandings({ locale, limit, filter, title }: Props)
 }
 
 function fmtPace(secPerKm: number): string {
-  const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm - m * 60);
+  const { m, s } = splitRoundedMinutesSeconds(secPerKm);
   return `${m}'${s.toString().padStart(2, "0")}"/km`;
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DISTANCES } from "@/lib/distance";
 import { getServerDict } from "@/lib/i18n/server";
 import { allPresets, landingSlug } from "@/lib/seo-landings";
-import { formatTime } from "@/lib/time";
+import { formatTime, splitRoundedMinutesSeconds } from "@/lib/time";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerDict();
@@ -27,13 +27,8 @@ export default async function PredictIndex() {
         {presets.map((p) => {
           const slug = landingSlug(p);
           const paceSec = p.fromTimeSec / (DISTANCES[p.fromKey] / 1000);
-          const pace =
-            Math.floor(paceSec / 60) +
-            "'" +
-            Math.round(paceSec - Math.floor(paceSec / 60) * 60)
-              .toString()
-              .padStart(2, "0") +
-            '"/km';
+          const { m, s } = splitRoundedMinutesSeconds(paceSec);
+          const pace = `${m}'${s.toString().padStart(2, "0")}"/km`;
           return (
             <li key={slug}>
               <Link href={`/predict/${slug}`} className="site-row-link text-sm">
